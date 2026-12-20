@@ -29,10 +29,10 @@ afterEach(() => {
 
 describe('notification tray QR code', () => {
   it('accepts only https URLs without credentials', () => {
-    expect(safeQrUrl('https://google.com')).toBe('https://google.com/')
-    expect(safeQrUrl('http://google.com')).toBeNull()
+    expect(safeQrUrl('https://hermesagent.com/mobile/download')).toBe('https://hermesagent.com/mobile/download')
+    expect(safeQrUrl('http://hermesagent.com/mobile/download')).toBeNull()
     expect(safeQrUrl('javascript:alert(1)')).toBeNull()
-    expect(safeQrUrl('https://user:pass@google.com')).toBeNull()
+    expect(safeQrUrl('https://user:pass@hermesagent.com/mobile/download')).toBeNull()
   })
 
   it('renders the mobile app QR strip in the tray without lighting the bell unread dot, and dismisses cleanly', async () => {
@@ -52,7 +52,7 @@ describe('notification tray QR code', () => {
     const tray = screen.getByRole('dialog', { name: copy.tray.title })
     const promo = within(tray).getByRole('complementary', { name: copy.mobileApp.title })
     const img = await within(promo).findByRole('img', { name: copy.mobileApp.qrLabel })
-    expect(img.getAttribute('src')).toContain(encodeURIComponent('https://google.com/'))
+    expect(img.getAttribute('src')).toContain(encodeURIComponent(MOBILE_APP_DOWNLOAD_URL))
 
     fireEvent.click(within(promo).getByRole('button', { name: new RegExp(copy.mobileApp.action) }))
     expect(openExternal).toHaveBeenCalledWith(new URL(MOBILE_APP_DOWNLOAD_URL).toString())
@@ -93,7 +93,7 @@ describe('notification tray QR code', () => {
           qr: {
             caption: 'Scan to open on mobile',
             label: 'Mobile QR code',
-            url: 'https://google.com'
+            url: MOBILE_APP_DOWNLOAD_URL
           },
           summary: 'Use Hermes anywhere'
         }}

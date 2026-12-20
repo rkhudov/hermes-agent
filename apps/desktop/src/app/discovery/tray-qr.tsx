@@ -10,8 +10,8 @@ import { Codecs, persistentAtom } from '@/lib/persisted'
 import { useDiscoveryCopy } from './discovery-copy'
 import { TrayTipContext } from './tray-tip-context'
 
-/** Placeholder mobile app download link until the production store URL is ready. */
-export const MOBILE_APP_DOWNLOAD_URL = 'https://google.com'
+/** Mobile app store redirect route (iOS -> App Store, Android -> Google Play, desktop -> /mobile). */
+export const MOBILE_APP_DOWNLOAD_URL = 'https://hermesagent.com/mobile/download'
 
 const MOBILE_QR_DISMISSED_KEY = 'hermes.desktop.notificationTray.mobileQrDismissed.v1'
 
